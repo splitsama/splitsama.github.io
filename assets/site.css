@@ -152,3 +152,4 @@ table.data tr:last-child td{border-bottom:0}
 .prose.post .table-wrap{margin:18px 0 8px}
 .prose .note{font-size:.92rem;background:var(--soft);border-radius:12px;padding:12px 16px}
 @media (max-width:360px){.nav{gap:10px}.nav a{font-size:.88rem}}
+.related{background:var(--soft);border-top:1px solid var(--line)}.related h2{margin:0 0 20px;font-size:1.4rem}.related .post-card{background:var(--card)}
