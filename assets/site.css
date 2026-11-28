@@ -102,7 +102,7 @@ details p{margin:0 0 18px;color:var(--mute)}
  .grid,.foot .cols{grid-template-columns:1fr}
  .bar .wrap{flex-wrap:wrap;gap:0 14px;padding-top:10px;padding-bottom:0}
  .bar .btn{margin-left:auto}
- .nav{order:3;width:100%;margin:6px 0 0;gap:20px;overflow-x:auto;padding-bottom:10px}
+ .nav{order:3;width:100%;margin:6px 0 0;gap:20px;overflow-x:auto;justify-content:space-between;padding-bottom:10px}
  .nav a{white-space:nowrap}
  html{scroll-padding-top:110px}
 }
@@ -142,3 +142,13 @@ table.data tr:last-child td{border-bottom:0}
 .grid.two{grid-template-columns:1fr 1fr}
 @media (max-width:640px){.grid.two{grid-template-columns:1fr}}
 .stores{display:flex;flex-wrap:wrap;gap:12px}.cta .stores{justify-content:center}
+.post-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.post-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.post-card:hover{border-color:var(--pri);transform:translateY(-2px)}
+.post-card h3{font-size:1.18rem;margin-bottom:8px}
+.post-card .post-meta{margin-top:auto;padding-top:16px;font-size:.88rem}
+.crumbs{margin:0 0 10px;font-size:.92rem}.crumbs a{color:var(--pri);text-decoration:none;font-weight:600}
+.prose.post h3{font-size:1.12rem;margin:24px 0 6px}
+.prose.post .table-wrap{margin:18px 0 8px}
+.prose .note{font-size:.92rem;background:var(--soft);border-radius:12px;padding:12px 16px}
+@media (max-width:360px){.nav{gap:10px}.nav a{font-size:.88rem}}
