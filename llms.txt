@@ -2,7 +2,7 @@
 
 > SplitSama is a free bill splitting app for Android and iPhone. People use it to share costs with friends, flatmates and on trips. Splitting is free and unlimited, with no ads, and shared expenses are end-to-end encrypted. It's made by an independent developer.
 
-- Free: unlimited expenses and groups. Split equally, or by exact amounts, percentages, shares or adjustments, with one payer or several. Simplified debts, 58 currencies, offline use, repeating expenses, personal expenses, Splitwise import, export to Excel, PDF or CSV, and a home-screen widget.
+- Free: unlimited expenses and groups. Split equally, or by exact amounts, percentages, shares or adjustments, with one payer or several. Type to add (one line like "Dinner 2400, I paid" fills in the expense), simplified debts, 58 currencies, offline use, repeating expenses, personal expenses, Splitwise import, export to Excel, PDF or CSV, and a home-screen widget.
 - Settle up: in rupees, SplitSama opens the payer's UPI app with the UPI ID and amount filled in. Cash and other payments can be recorded.
 - Groups: up to 20 members on Free, 100 on Pro.
 - Pro: ₹149 a month in India, or US $2.99. It adds voice add, Ask Sama (an on-phone assistant for adding expenses and asking about spending), receipt scanning, split by item, trip mode, shared budgets, live currency conversion, charts and search.
