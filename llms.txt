@@ -1,0 +1,38 @@
+# SplitSama
+
+> SplitSama is a free bill splitting app for Android and iPhone. People use it to share costs with friends, flatmates and on trips. Splitting is free and unlimited, with no ads, and shared expenses are end-to-end encrypted. It's made by an independent developer.
+
+- Free: unlimited expenses and groups. Split equally, or by exact amounts, percentages, shares or adjustments, with one payer or several. Simplified debts, 58 currencies, offline use, repeating expenses, personal expenses, Splitwise import, export to Excel, PDF or CSV, and a home-screen widget.
+- Settle up: in rupees, SplitSama opens the payer's UPI app with the UPI ID and amount filled in. Cash and other payments can be recorded.
+- Groups: up to 20 members on Free, 100 on Pro.
+- Pro: ₹149 a month in India, or US $2.99. It adds voice add, Ask Sama (an on-phone assistant for adding expenses and asking about spending), receipt scanning, split by item, trip mode, shared budgets, live currency conversion, charts and search.
+- Trip pass: a one-off ₹49 (US $1.99) that gives one group the group Pro features for 30 days.
+- Privacy: shared expenses are encrypted on the phone before they sync. Encrypted backups go to the user's own Google Drive.
+- Availability: Google Play and the App Store, in most countries. Not in the European Union or mainland China for now.
+- Contact: splitsama@gmail.com
+
+## Pages
+
+- [Home](https://splitsama.app/): overview and FAQ
+- [Features](https://splitsama.app/features/): everything in the free app
+- [Pro](https://splitsama.app/pro/): Pro, the trip pass, and a Free vs Pro table
+- [How it works](https://splitsama.app/how-it-works/): getting started in four steps
+- [About](https://splitsama.app/about/)
+
+## Guides
+
+- [Blog](https://splitsama.app/blog/): comparisons and bill splitting guides
+- [SplitSama features: the complete guide](https://splitsama.app/blog/splitsama-features/)
+- [SplitSama vs Splitwise](https://splitsama.app/blog/splitsama-vs-splitwise/)
+- [Splitwise alternatives in 2026](https://splitsama.app/blog/best-splitwise-alternatives/)
+- [Export a group from Splitwise and import it into SplitSama](https://splitsama.app/blog/export-from-splitwise/)
+- [Bill splitting app for India with UPI settle up](https://splitsama.app/blog/splitwise-alternative-india/)
+- [How to split trip expenses with friends](https://splitsama.app/blog/how-to-split-trip-expenses/)
+- [How to split rent and bills with flatmates](https://splitsama.app/blog/how-to-split-rent-with-flatmates/)
+- [What SplitSama Free and Pro include](https://splitsama.app/blog/is-splitwise-pro-worth-it/)
+
+## Legal
+
+- [Privacy Policy](https://splitsama.app/privacy/)
+- [Terms of Service](https://splitsama.app/terms/)
+- [Delete your account](https://splitsama.app/delete-account/)
