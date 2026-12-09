@@ -7,7 +7,7 @@
 - Groups: up to 20 members on Free, 100 on Pro.
 - Pro: ₹149 a month in India, or US $2.99. It adds voice add, Ask Sama (an on-phone assistant for adding expenses and asking about spending), receipt scanning, split by item, trip mode, shared budgets, live currency conversion, charts and search.
 - Trip pass: a one-off ₹49 (US $1.99) that gives one group the group Pro features for 30 days.
-- Privacy: shared expenses are encrypted on the phone before they sync. Notifications are encrypted too: the relay only sees what kind of change was made, never names, amounts or titles. SplitSama doesn't read contacts. Encrypted backups go to the user's own Google Drive.
+- Privacy: shared expenses are encrypted on the phone before they sync. Notifications are encrypted too: the relay only sees what kind of change was made, never names, amounts or titles. SplitSama doesn't read contacts. On Android, if the user allows it, payment SMS are read on the phone to suggest expenses and never uploaded. Encrypted backups go to the user's own Google Drive.
 - Friends and groups: people join by QR code or invite link, and new members can need approval. Nobody is looked up by email or phone number.
 - Availability: Google Play and the App Store, in most countries. Not in the European Union or mainland China for now.
 - Contact: splitsama@gmail.com
