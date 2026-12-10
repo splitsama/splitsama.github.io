@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Join me on SplitSama</title>
 <meta name="description" content="You've been invited to split expenses on SplitSama.">
 <meta name="robots" content="noindex">
@@ -17,45 +17,94 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SplitSama: split bills with friends and groups">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1F4FD1">
+<meta name="theme-color" content="#F5F7FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.png" type="image/png">
 <style>
-:root{--bg:#F4F6FB;--card:#fff;--ink:#0F172A;--mute:#5B6478;--line:#E2E7F0;--pri:#1F4FD1}
-@media (prefers-color-scheme:dark){:root{--bg:#0A0F1A;--card:#121A2A;--ink:#EEF2FA;--mute:#94A0B8;--line:#222D42;--pri:#6E9BFF}}
+:root{--bg:#F5F7FC;--card:#fff;--ink:#0F172A;--mute:#55607A;--line:#E3E8F2;--soft:#EAF0FE;--pri:#1F4FD1;--pri-ink:#fff;--ok:#12805C;--shadow:0 30px 70px -30px rgba(15,23,42,.35)}
+@media (prefers-color-scheme:dark){:root{--bg:#0A0F1A;--card:#121A2A;--ink:#EEF2FA;--mute:#9AA6BE;--line:#222D42;--soft:#18223A;--pri:#7EA6FF;--pri-ink:#0A0F1A;--ok:#4FD1A1;--shadow:0 30px 70px -30px rgba(0,0,0,.85)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:460px;margin:0 auto;padding:40px 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:center}
-.card img{width:72px;height:72px;border-radius:18px}
-h1{font-size:1.5rem;line-height:1.25;letter-spacing:-.02em;margin:16px 0 6px}
-p{margin:0 0 14px;color:var(--mute)}
-.btn{display:block;background:var(--pri);color:#fff;font-weight:700;text-decoration:none;padding:14px;border-radius:14px;margin:18px 0 10px}
-@media (prefers-color-scheme:dark){.btn{color:#0A0F1A}}
-.hide{display:none}
-small{color:var(--mute)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(900px 520px at 50% -12%,var(--soft),transparent 70%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+main{width:100%;max-width:440px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px 24px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:750;letter-spacing:-.01em;color:var(--ink);text-decoration:none;margin:0 0 18px}
+.brand img{width:28px;height:28px;border-radius:7px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 22px 22px;text-align:center;box-shadow:var(--shadow)}
+.badge{width:76px;height:76px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:var(--soft);color:var(--pri)}
+.eyebrow{display:block;color:var(--pri);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;overflow-wrap:anywhere}
+h1 span{color:var(--pri)}
+.sub{margin:0 auto 22px;color:var(--mute);max-width:30em}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;background:var(--pri);color:var(--pri-ink);font-weight:700;font-size:1.02rem;text-decoration:none;padding:12px 18px;border-radius:14px;border:1px solid transparent;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.985)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn svg{flex:none}
+.stores .btn{margin-top:10px}
+.steps{list-style:none;margin:20px 0 0;padding:16px 16px 4px;border-radius:16px;background:var(--bg);text-align:left;counter-reset:s}
+.steps li{position:relative;padding:0 0 12px 38px;color:var(--mute);font-size:.93rem;counter-increment:s}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--pri);font-weight:750;font-size:.82rem}
+.steps strong{color:var(--ink);font-weight:650}
+.note{margin:18px 0 0;color:var(--mute);font-size:.93rem}
+.checks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);color:var(--mute);font-size:.86rem}
+.checks li{display:flex;align-items:center;gap:6px}
+.checks svg{color:var(--ok)}
+footer{text-align:center;color:var(--mute);font-size:.82rem;padding:6px 18px max(22px,env(safe-area-inset-bottom))}
+footer p{margin:0 0 4px;display:flex;align-items:center;justify-content:center;gap:6px}
+footer a{color:var(--mute)}
+.hide{display:none!important}
 </style>
 </head>
 <body>
 <main>
+  <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="28" height="28">SplitSama</a>
   <div class="card">
-    <img src="../assets/icon.png" alt="" aria-hidden="true">
+    <div class="badge" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+    <span class="eyebrow" id="eyebrow">You're invited</span>
     <h1 id="title">Join me on SplitSama</h1>
-    <p id="sub">Split bills with friends and groups. Private, end-to-end encrypted, no ads.</p>
+    <p class="sub" id="sub">Split bills and see who owes whom, all in one place.</p>
+
     <a class="btn hide" id="open">Open invite in SplitSama</a>
-    <a class="btn hide" id="store" href="https://play.google.com/store/apps/details?id=com.cadence.splitsama">Get SplitSama on Google Play</a>
-    <p class="hide" id="again"><small>Don't have the app? This button takes you to Google Play. After installing, tap the link you were sent again.</small></p>
-    <a class="btn hide" id="appstore" href="https://apps.apple.com/app/id6835806086">Get SplitSama on the App Store</a>
-    <p class="hide" id="iphone"><small>Don't have the app? Get it from the App Store, then tap the link you were sent again.</small></p>
-    <p class="hide" id="bad">This invite link is incomplete. Ask for a new one.</p>
+    <div class="stores">
+      <a class="btn hide" id="store" href="https://play.google.com/store/apps/details?id=com.cadence.splitsama"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.4 13 12 3.6 21.6c-.4-.2-.6-.6-.6-1.1V3.5c0-.5.2-.9.6-1.1z"/><path fill="#34A853" d="M16.3 8.7 13 12 3.6 2.4c.3-.1.7-.1 1 .1l11.7 6.2z"/><path fill="#EA4335" d="M16.3 15.3 4.6 21.5c-.3.2-.7.2-1 .1L13 12l3.3 3.3z"/><path fill="#FBBC04" d="M20.4 10.9c.9.5.9 1.7 0 2.2l-4.1 2.2L13 12l3.3-3.3 4.1 2.2z"/></svg>Get it on Google Play</a>
+      <a class="btn hide" id="appstore" href="https://apps.apple.com/app/id6835806086"><svg width="18" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Download on the App Store</a>
+    </div>
+
+    <ol class="steps hide" id="steps">
+      <li><strong>Don't have SplitSama yet?</strong> <span id="getstep">Install it from the App Store.</span></li>
+      <li><strong>Then tap the invite link again</strong> in the message you were sent, and you'll join straight away.</li>
+    </ol>
+    <p class="note hide" id="desk">Open this invite on your phone to join. If you don't have SplitSama yet, get it first.</p>
+
+    <ul class="checks">
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free and unlimited</li>
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No ads</li>
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>End-to-end encrypted</li>
+    </ul>
   </div>
 </main>
+<footer>
+  <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Your invite stays on this device. It isn't sent to us.</p>
+  <a href="../">splitsama.app</a> · <a href="../privacy/">Privacy</a>
+</footer>
 <script>
 // The invite stays on this phone: it's after "#", which browsers don't send to any server, and this page loads
 // nothing from anywhere else. It's only read to show who it's from and to hand it to the app.
 (function () {
-  var show = function (id) { document.getElementById(id).classList.remove('hide'); };
+  var $ = function (id) { return document.getElementById(id); };
+  var show = function (id) { $(id).classList.remove('hide'); };
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var m = location.hash.match(/[#&]d=([A-Za-z0-9_-]+)/);
-  if (!m) { show('bad'); show('store'); return; }
+  if (!m) {
+    $('eyebrow').textContent = 'Invite link';
+    $('title').textContent = 'This invite link is incomplete';
+    $('sub').textContent = 'Ask whoever sent it for a new one. You can get SplitSama in the meantime.';
+    if (!ios) show('store');
+    if (!android) show('appstore');
+    if (!ios && !android) $('appstore').classList.add('alt');
+    return;
+  }
   var code = m[1], invite = null;
   try {
     var bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
@@ -68,24 +117,33 @@ small{color:var(--mute)}
       invite = JSON.parse(new TextDecoder().decode(bytes));
     }
   } catch (e) { /* still try the app: it checks invites properly */ }
-  if (invite && typeof invite.inviterName === 'string') {
-    var group = invite.group && typeof invite.group.name === 'string' ? invite.group.name : null;
-    // textContent: names are shown as text, never as HTML.
-    document.getElementById('title').textContent = invite.inviterName + (group ? ' invited you to “' + group + '”' : ' invited you');
+  if (invite && typeof invite.inviterName === 'string' && invite.inviterName.trim()) {
+    var group = invite.group && typeof invite.group.name === 'string' && invite.group.name.trim() ? invite.group.name : null;
+    // textContent only: names are shown as text, never as HTML.
+    var h = $('title');
+    h.textContent = invite.inviterName + (group ? ' invited you to ' : ' invited you to split expenses');
+    if (group) {
+      var s = document.createElement('span');
+      s.textContent = '“' + group + '”';
+      h.appendChild(s);
+      $('sub').textContent = 'Join the group to add expenses together and see who owes whom.';
+    }
   }
-  var ua = navigator.userAgent;
-  if (/Android/i.test(ua)) {
+  var open = $('open');
+  if (android) {
     // Opens the app if it's installed, otherwise Google Play. Nothing leaves the phone.
-    var store = document.getElementById('store').href;
-    var open = document.getElementById('open');
+    var store = $('store').href;
     open.href = 'intent://invite?d=' + code + '#Intent;scheme=splitsama;package=com.cadence.splitsama;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
-    show('open'); show('again');
-  } else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+    $('getstep').textContent = 'The button above takes you to Google Play.';
+    show('open'); show('steps');
+  } else if (ios) {
     // Opens the app if it's installed. Nothing leaves the phone.
-    document.getElementById('open').href = 'splitsama://invite?d=' + code;
-    show('open'); show('appstore'); show('iphone');
+    open.href = 'splitsama://invite?d=' + code;
+    $('appstore').classList.add('alt');
+    show('open'); show('appstore'); show('steps');
   } else {
-    show('store'); show('appstore');
+    show('store'); show('appstore'); show('desk');
+    $('appstore').classList.add('alt');
   }
 })();
 </script>
