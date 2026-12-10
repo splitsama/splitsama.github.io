@@ -58,7 +58,8 @@ footer a{color:var(--mute)}
 <main>
   <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="28" height="28">SplitSama</a>
   <div class="card">
-    <div class="badge" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+    <div class="badge" id="friendicon" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+    <div class="badge hide" id="groupicon" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
     <span class="eyebrow" id="eyebrow">You're invited</span>
     <h1 id="title">Join me on SplitSama</h1>
     <p class="sub" id="sub">Split bills and see who owes whom, all in one place.</p>
@@ -71,7 +72,7 @@ footer a{color:var(--mute)}
 
     <ol class="steps hide" id="steps">
       <li><strong>Don't have SplitSama yet?</strong> <span id="getstep">Install it from the App Store.</span></li>
-      <li><strong>Then tap the invite link again</strong> in the message you were sent, and you'll join straight away.</li>
+      <li><strong>Then tap the invite link again</strong> in the message you were sent, <span id="joinstep">and confirm in the app.</span></li>
     </ol>
     <p class="note hide" id="desk">Open this invite on your phone to join. If you don't have SplitSama yet, get it first.</p>
 
@@ -112,22 +113,33 @@ footer a{color:var(--mute)}
     if (bytes[0] === 2) { // packed: see encodeInvite in the app. Keys come first, then the text fields as JSON.
       var hasGroup = bytes[1] & 1, ownedId = bytes[1] & 4;
       var text = JSON.parse(new TextDecoder().decode(bytes.slice(66 + (ownedId ? 48 : 0) + (hasGroup ? 32 : 0))));
-      invite = { inviterName: text[0], group: hasGroup ? { name: text[1] } : null };
+      invite = { inviterName: text[0], placeholderName: text[3], group: hasGroup ? { name: text[1], key: bytes[1] & 2 ? null : '' } : null };
     } else {
       invite = JSON.parse(new TextDecoder().decode(bytes));
     }
   } catch (e) { /* still try the app: it checks invites properly */ }
-  if (invite && typeof invite.inviterName === 'string' && invite.inviterName.trim()) {
-    var group = invite.group && typeof invite.group.name === 'string' && invite.group.name.trim() ? invite.group.name : null;
-    // textContent only: names are shown as text, never as HTML.
-    var h = $('title');
-    h.textContent = invite.inviterName + (group ? ' invited you to ' : ' invited you to split expenses');
-    if (group) {
-      var s = document.createElement('span');
-      s.textContent = '“' + group + '”';
-      h.appendChild(s);
-      $('sub').textContent = 'Join the group to add expenses together and see who owes whom.';
-    }
+  var str = function (v) { return typeof v === 'string' && v.trim() ? v.trim() : null; };
+  var name = invite && str(invite.inviterName);
+  var group = invite && invite.group ? str(invite.group.name) || 'a group' : null;
+  var asName = invite && str(invite.placeholderName); // what the inviter called you, if they'd already added you
+  var needsApproval = !!(invite && invite.group && invite.group.key === null);
+  // textContent only: names are shown as text, never as HTML.
+  var h = $('title'), sub = $('sub');
+  var em = function (t) { var s = document.createElement('span'); s.textContent = '“' + t + '”'; return s; };
+  if (group) {
+    $('friendicon').classList.add('hide'); show('groupicon');
+    h.textContent = (name || 'You were') + (name ? ' invited you to ' : ' invited to ');
+    h.appendChild(em(group));
+    sub.textContent = (asName ? (name || 'They') + ' added you as “' + asName + '”. ' : '') +
+      'Join the group to add expenses together and see who owes whom.';
+    $('joinstep').textContent = needsApproval ? 'and tap Ask to join. You\'re in once someone in the group approves you.'
+      : 'and tap Join group.';
+  } else if (name) {
+    h.textContent = name + ' wants to split expenses with you';
+    sub.textContent = asName
+      ? name + ' added you as “' + asName + '”. Join to see what you share, add expenses together and settle up.'
+      : 'Join to see what you share, add expenses together and settle up.';
+    $('joinstep').textContent = 'and tap Add friend.';
   }
   var open = $('open');
   if (android) {
