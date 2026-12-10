@@ -5,7 +5,7 @@
 - Free: unlimited expenses and groups. Split equally, or by exact amounts, percentages, shares or adjustments, with one payer or several. Type to add (one line like "Dinner 2400, I paid" fills in the expense), simplified debts, 58 currencies, offline use, repeating expenses, personal expenses, Splitwise import, export to Excel, PDF or CSV, and a home-screen widget.
 - Settle up: in rupees, SplitSama opens the payer's UPI app with the UPI ID and amount filled in. Cash and other payments can be recorded.
 - Groups: up to 20 members on Free, 100 on Pro.
-- Pro: ₹149 a month in India, or US $2.99. It adds voice add, Ask Sama (an on-phone assistant for adding expenses and asking about spending), receipt scanning, split by item, trip mode, shared budgets, live currency conversion, charts and search.
+- Pro: ₹149 a month in India, or US $2.99. It adds voice add, Ask Sama (an on-phone assistant for adding expenses and asking about spending), receipt scanning, expenses from payment SMS on Android (read on the phone, never uploaded), split by item, trip mode, shared budgets, live currency conversion, charts and search.
 - Trip pass: a one-off ₹49 (US $1.99) that gives one group the group Pro features for 30 days.
 - Privacy: shared expenses are encrypted on the phone before they sync. Notifications are encrypted too: the relay only sees what kind of change was made, never names, amounts or titles. SplitSama doesn't read contacts. On Android, if the user allows it, payment SMS are read on the phone to suggest expenses and never uploaded. Encrypted backups go to the user's own Google Drive.
 - Friends and groups: people join by QR code or invite link, and new members can need approval. Nobody is looked up by email or phone number.
