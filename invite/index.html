@@ -45,9 +45,13 @@ h1 span{color:var(--pri)}
 .steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--pri);font-weight:750;font-size:.82rem}
 .steps strong{color:var(--ink);font-weight:650}
 .note{margin:18px 0 0;color:var(--mute);font-size:.93rem}
-.checks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);color:var(--mute);font-size:.86rem}
-.checks li{display:flex;align-items:center;gap:6px}
-.checks svg{color:var(--ok)}
+.why{margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--line);text-align:left}
+.why h2{margin:0 0 14px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700;text-align:center}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.why li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.why .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--pri)}
+.why b{display:block;font-size:.96rem;line-height:1.3;font-weight:700;color:var(--ink);margin:1px 0 2px}
+.why span{display:block;font-size:.88rem;line-height:1.45;color:var(--mute)}
 footer{text-align:center;color:var(--mute);font-size:.82rem;padding:6px 18px max(22px,env(safe-area-inset-bottom))}
 footer p{margin:0 0 4px;display:flex;align-items:center;justify-content:center;gap:6px}
 footer a{color:var(--mute)}
@@ -76,11 +80,15 @@ footer a{color:var(--mute)}
     </ol>
     <p class="note hide" id="desk">Open this invite on your phone to join. If you don't have SplitSama yet, get it first.</p>
 
-    <ul class="checks">
-      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free and unlimited</li>
-      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No ads</li>
-      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>End-to-end encrypted</li>
-    </ul>
+    <section class="why" aria-labelledby="whyh">
+      <h2 id="whyh">Why SplitSama</h2>
+      <ul>
+        <li><div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div><div><b>Free, with no limits</b><span>Unlimited expenses and groups. No ads and no daily limit.</span></div></li>
+        <li><div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></div><div><b id="b2t">Split any way</b><span id="b2s">Equally, by exact amounts, percentages or shares. One running balance shows who owes whom.</span></div></li>
+        <li><div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><b>Settle up in one tap</b><span>Pay with UPI and the amount is filled in, or with PayPal, Venmo, Revolut or Cash App. Cash works too.</span></div></li>
+        <li><div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><b>Private by design</b><span id="b4s">End-to-end encrypted: only the people you split with can read your expenses.</span></div></li>
+      </ul>
+    </section>
   </div>
 </main>
 <footer>
@@ -132,6 +140,9 @@ footer a{color:var(--mute)}
     h.appendChild(em(group));
     sub.textContent = (asName ? (name || 'They') + ' added you as “' + asName + '”. ' : '') +
       'Join the group to add expenses together and see who owes whom.';
+    $('b2t').textContent = 'Everyone sees the same balances';
+    $('b2s').textContent = 'Split any way, and debts are simplified so the group settles up in fewer payments.';
+    $('b4s').textContent = 'End-to-end encrypted: only people in “' + group + '” can read its expenses.';
     $('joinstep').textContent = needsApproval ? 'and tap Ask to join. You\'re in once someone in the group approves you.'
       : 'and tap Join group.';
   } else if (name) {
@@ -140,6 +151,7 @@ footer a{color:var(--mute)}
       ? name + ' added you as “' + asName + '”. Join to see what you share, add expenses together and settle up.'
       : 'Join to see what you share, add expenses together and settle up.';
     $('joinstep').textContent = 'and tap Add friend.';
+    $('b4s').textContent = 'End-to-end encrypted: only you and ' + name + ' can read what you share.';
   }
   var open = $('open');
   if (android) {
