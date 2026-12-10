@@ -30,7 +30,6 @@ main{width:100%;max-width:440px;margin:0 auto;padding:max(28px,env(safe-area-ins
 .brand{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:750;letter-spacing:-.01em;color:var(--ink);text-decoration:none;margin:0 0 18px}
 .brand img{width:28px;height:28px;border-radius:7px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 22px 22px;text-align:center;box-shadow:var(--shadow)}
-.badge{width:76px;height:76px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:var(--soft);color:var(--pri)}
 .eyebrow{display:block;color:var(--pri);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
 h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;overflow-wrap:anywhere}
 h1 span{color:var(--pri)}
@@ -62,8 +61,6 @@ footer a{color:var(--mute)}
 <main>
   <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="28" height="28">SplitSama</a>
   <div class="card">
-    <div class="badge" id="friendicon" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
-    <div class="badge hide" id="groupicon" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
     <span class="eyebrow" id="eyebrow">You're invited</span>
     <h1 id="title">Join me on SplitSama</h1>
     <p class="sub" id="sub">Split bills and see who owes whom, all in one place.</p>
@@ -135,7 +132,6 @@ footer a{color:var(--mute)}
   var h = $('title'), sub = $('sub');
   var em = function (t) { var s = document.createElement('span'); s.textContent = '“' + t + '”'; return s; };
   if (group) {
-    $('friendicon').classList.add('hide'); show('groupicon');
     h.textContent = (name || 'You were') + (name ? ' invited you to ' : ' invited to ');
     h.appendChild(em(group));
     sub.textContent = (asName ? (name || 'They') + ' added you as “' + asName + '”. ' : '') +
