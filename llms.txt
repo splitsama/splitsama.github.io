@@ -10,7 +10,7 @@
 - Privacy: shared expenses are encrypted on the phone before they sync. Notifications are encrypted too: the relay only sees what kind of change was made, never names, amounts or titles. SplitSama doesn't read contacts. On Android, if the user allows it, payment SMS are read on the phone to suggest expenses and never uploaded. Encrypted backups go to the user's own Google Drive.
 - Friends and groups: people join by QR code or invite link, and new members can need approval. Nobody is looked up by email or phone number.
 - Availability: Google Play and the App Store, in most countries. Not in the European Union or mainland China for now.
-- Contact: splitsama@gmail.com
+- Contact: splitsama@gmail.com. Instagram: https://www.instagram.com/splitsama/. YouTube: https://www.youtube.com/@SplitSama
 
 ## Pages
 
