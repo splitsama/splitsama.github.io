@@ -37,6 +37,7 @@ h1 span{color:var(--pri)}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;background:var(--pri);color:var(--pri-ink);font-weight:700;font-size:1.02rem;text-decoration:none;padding:12px 18px;border-radius:14px;border:1px solid transparent;-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(.985)}
 .btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.soon{opacity:.6;cursor:default;pointer-events:none}
 .btn svg{flex:none}
 .stores .btn{margin-top:10px}
 .steps{list-style:none;margin:20px 0 0;padding:16px 16px 4px;border-radius:16px;background:var(--bg);text-align:left;counter-reset:s}
@@ -68,11 +69,11 @@ footer a{color:var(--mute)}
     <a class="btn hide" id="open">Open invite in SplitSama</a>
     <div class="stores">
       <a class="btn hide" id="store" href="https://play.google.com/store/apps/details?id=com.cadence.splitsama"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.4 13 12 3.6 21.6c-.4-.2-.6-.6-.6-1.1V3.5c0-.5.2-.9.6-1.1z"/><path fill="#34A853" d="M16.3 8.7 13 12 3.6 2.4c.3-.1.7-.1 1 .1l11.7 6.2z"/><path fill="#EA4335" d="M16.3 15.3 4.6 21.5c-.3.2-.7.2-1 .1L13 12l3.3 3.3z"/><path fill="#FBBC04" d="M20.4 10.9c.9.5.9 1.7 0 2.2l-4.1 2.2L13 12l3.3-3.3 4.1 2.2z"/></svg>Get it on Google Play</a>
-      <a class="btn hide" id="appstore" href="https://apps.apple.com/app/id6835806086"><svg width="18" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Download on the App Store</a>
+      <span class="btn hide soon" id="appstore" aria-disabled="true"><svg width="18" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Coming soon to the App Store</span>
     </div>
 
     <ol class="steps hide" id="steps">
-      <li><strong>Don't have SplitSama yet?</strong> <span id="getstep">Install it from the App Store.</span></li>
+      <li><strong>Don't have SplitSama yet?</strong> <span id="getstep">SplitSama for iPhone is coming soon to the App Store.</span></li>
       <li><strong>Then tap the invite link again</strong> in the message you were sent, <span id="joinstep">and confirm in the app.</span></li>
     </ol>
     <p class="note hide" id="desk">Open this invite on your phone to join. If you don't have SplitSama yet, get it first.</p>
@@ -160,7 +161,7 @@ footer a{color:var(--mute)}
     // Opens the app if it's installed. Nothing leaves the phone.
     open.href = 'splitsama://invite?d=' + code;
     $('appstore').classList.add('alt');
-    show('open'); show('appstore'); show('steps');
+    show('appstore'); show('steps'); // no iPhone app yet: nothing to open
   } else {
     show('store'); show('appstore'); show('desk');
     $('appstore').classList.add('alt');

@@ -17,6 +17,7 @@ a{color:var(--pri)}
 .btn:hover{filter:brightness(1.08)}
 .btn.small{padding:9px 16px;font-size:.92rem;border-radius:10px}
 .btn.light{background:#fff;color:#111A2E}
+.btn.soon{opacity:.62;cursor:default;pointer-events:none}
 .btn svg{flex:none}
 .hero{padding:72px 0 80px;background:radial-gradient(1000px 500px at 80% -10%,var(--soft),transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}

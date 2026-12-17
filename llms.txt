@@ -1,6 +1,6 @@
 # SplitSama
 
-> SplitSama is a free bill splitting app for Android and iPhone. People use it to share costs with friends, flatmates and on trips. Splitting is free and unlimited, with no ads, and shared expenses are end-to-end encrypted. It's made by an independent developer.
+> SplitSama is a free bill splitting app for Android, with an iPhone app coming soon. People use it to share costs with friends, flatmates and on trips. Splitting is free and unlimited, with no ads, and shared expenses are end-to-end encrypted. It's made by an independent developer.
 
 - Free: unlimited expenses and groups. Split equally, or by exact amounts, percentages, shares or adjustments, with one payer or several. Type to add (one line like "Dinner 2400, I paid" fills in the expense), simplified debts, 58 currencies, offline use, repeating expenses, personal expenses, Splitwise import, export to Excel, PDF or CSV, and a home-screen widget.
 - Settle up: in rupees, SplitSama opens the payer's UPI app with the UPI ID and amount filled in. Cash and other payments can be recorded.
@@ -9,7 +9,7 @@
 - Trip pass: a one-off ₹49 (US $1.99) that gives one group the group Pro features for 30 days.
 - Privacy: shared expenses are encrypted on the phone before they sync. Notifications are encrypted too: the relay only sees what kind of change was made, never names, amounts or titles. SplitSama doesn't read contacts. On Android, if the user allows it, payment SMS are read on the phone to suggest expenses and never uploaded. On iPhone, SplitSama can't read SMS; a Shortcuts automation the user sets up can pass payment messages to the app, which keeps them on the phone only. Encrypted backups go to the user's own Google Drive.
 - Friends and groups: people join by QR code or invite link, and new members can need approval. Nobody is looked up by email or phone number.
-- Availability: Google Play and the App Store, in most countries. Not in the European Union or mainland China for now.
+- Availability: Google Play, in most countries. The iPhone app is coming soon to the App Store. Not in the European Union or mainland China for now.
 - Contact: splitsama@gmail.com. Instagram: https://www.instagram.com/splitsama/. YouTube: https://www.youtube.com/@SplitSama. Facebook: https://www.facebook.com/profile.php?id=61597411801603
 
 ## Pages
