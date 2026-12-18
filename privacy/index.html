@@ -35,7 +35,7 @@
   <a class="btn small" href="../#get">Get the app</a>
 </div></header>
 <main>
-<section class="page-head"><div class="wrap"><h1>Privacy Policy</h1><p class="lede">How SplitSama collects, uses and protects your information.</p><p class="updated">Last updated: 14 December 2026</p></div></section>
+<section class="page-head"><div class="wrap"><h1>Privacy Policy</h1><p class="lede">How SplitSama collects, uses and protects your information.</p><p class="updated">Last updated: 19 December 2026</p></div></section>
 <section class="block"><div class="wrap"><div class="prose legal">
 <h2>About this policy</h2>
   <p>SplitSama has no ads, and your expenses are end-to-end encrypted: only the people you share them with can read them, not us. That includes what notifications show. This policy explains what the SplitSama app for Android and iPhone (app ID <code>com.cadence.splitsama</code>) collects, why, and the choices you have.</p>
@@ -71,7 +71,8 @@
     <li><strong>Personal inboxes.</strong> Messages between people, such as non-group expenses, reminders and invitations, go to an encrypted inbox only the recipient can read. Inbox messages are deleted after 90 days.</li>
     <li><strong>Adding friends.</strong> You add friends only by showing your QR code or sharing an invite link, and whoever accepts it becomes your friend under the name they use. We never look up people by email or phone number. Earlier versions of the app could leave an encrypted invite for a friend's email address on the relay; any such invite is deleted within 14 days of being left.</li>
     <li><strong>Notifications.</strong> On Android, the relay sends a ping with no content through Expo and Google's push services, and your phone writes the notification itself. iPhones rarely let an app do that in the background, so when you change something worth a notification, your phone also sends the relay a short note for the iPhones in your group. The note says what kind of change it was (such as a new expense, an edit or a payment) in plain text. The group's name, the expense's title, the amount and your name are encrypted with a key only the phones of the people it's for can use, and comment text is never included. The relay sends the note through Expo and Apple's push service, and the iPhone opens it to show, for example, "Aman added “Dinner” (₹1,200)." If it can't, it shows a general message such as "A new expense was added." The relay keeps a note only until the notification is sent, usually under a minute. Older versions of the app sent the group's name and the expense's title in plain text, until they are updated.</li>
-    <li><strong>Exchange rates and settings.</strong> The app downloads daily currency rates through our relay and app settings from Google Firebase. These requests send nothing about you or your expenses.</li>
+    <li><strong>Exchange rates and settings.</strong> The app downloads daily currency rates through our relay, and app settings and the list of current news and offers from Google Firebase. These requests send nothing about you or your expenses.</li>
+    <li><strong>News and offers.</strong> Every phone downloads the same public list of announcements, such as a new feature or an offer on Pro. Your phone decides which ones to show you, using your app version, whether you have Pro, and the country in your phone's language and region settings; none of this is sent to us or anyone else. An announcement shows as a banner in the app until you dismiss it, and your phone remembers which ones you dismissed. If you turn on <em>Offers and news</em> in Settings (it's off by default), your phone also schedules a notification for some announcements itself. We keep no list of who sees or opens them.</li>
     <li><strong>Network data.</strong> Like any internet service, Cloudflare, Google, Apple, Expo, RevenueCat and Sentry see your device's IP address when it connects. They handle it under their own privacy policies.</li>
   </ul>
 
@@ -96,14 +97,14 @@
     <li><strong>Type to add.</strong> A line you type to fill in an expense is read on your phone and not uploaded.</li>
     <li><strong>Messages you paste.</strong> When you paste a bank, card or UPI message to make an expense, it is read on your phone and not uploaded.</li>
     <li><strong>Payment SMS.</strong> On Android, if you allow it, SplitSama reads the text messages on your phone from this month and last month to find bank, card and UPI payments and suggest them as expenses. Android asks you first, and you can turn it off at any time in your phone's settings. The messages are read on your phone, only in memory; they are never stored, uploaded or sent to us or anyone else. To stop a message being suggested again, SplitSama keeps only its message number on your phone, never its text. On iPhone, SplitSama can't read your messages. Instead, you can set up an automation in Apple's Shortcuts app that passes a payment message to SplitSama when it arrives. SplitSama keeps that message on your phone only, never uploads it, deletes it after 70 days, and removes it when you sign out. You choose which messages the automation passes on, and you can delete the automation at any time.</li>
-    <li><strong>Notifications.</strong> Used for group changes, comments, reminders, budget alerts and bill reminders. Bill reminders are scheduled on your phone; nothing about them is sent to us. You can turn them off in the app or in your phone's settings.</li>
+    <li><strong>Notifications.</strong> Used for group changes, comments, reminders, budget alerts, bill reminders and, only if you turn it on, offers and news. Bill reminders are scheduled on your phone; nothing about them is sent to us. You can turn them off in the app or in your phone's settings.</li>
     <li><strong>Import and export.</strong> Splitwise files you import are read on your phone. CSV, Excel and PDF exports are made on your phone and go only where you share them.</li>
   </ul>
 
 <h2>Service providers</h2>
   <div class="table-wrap"><table class="data">
     <tr><th>Service</th><th>What it receives</th><th>Purpose</th></tr>
-    <tr><td>Google (Sign-In, Drive, Firebase)</td><td>Your sign-in; your encrypted backup; requests for app settings</td><td>Sign-in, backups and feature settings</td></tr>
+    <tr><td>Google (Sign-In, Drive, Firebase)</td><td>Your sign-in; your encrypted backup; requests for app settings and announcements</td><td>Sign-in, backups, feature settings and announcements</td></tr>
     <tr><td>Cloudflare</td><td>Encrypted sync data, notification notes until sent (only the kind of change is readable), backup-key requests, IP addresses and device push tokens</td><td>Running the sync relay</td></tr>
     <tr><td>Apple (Sign in with Apple)</td><td>Your sign-in, if you use Sign in with Apple</td><td>Signing in on iPhone</td></tr>
     <tr><td>Expo, Google and Apple push services</td><td>Push token; content-free pings, or on iPhone an encrypted notification note that only says what kind of change it was</td><td>Notifications</td></tr>
