@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// The invite stays in this browser: what's after "#" is handed to the next page, not sent to a server.
+(function () {
+  var hash = location.hash, d = hash.match(/[#&]d=([A-Za-z0-9_-]+)/);
+  if (!d) return;
+  var named = false;
+  try { // packed invites: byte 1 has 1 = a group, 2 = asks to join, 4 = a longer group id; the names follow the keys, as JSON
+    var b = Uint8Array.from(atob(d[1].replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); });
+    named = b[0] === 2 && (b[1] & 3) === 1 && !!JSON.parse(new TextDecoder().decode(b.slice(98 + (b[1] & 4 ? 48 : 0))))[3];
+  } catch (e) { /* the page below handles it */ }
+  var phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (/[#&]v=[A-Za-z0-9_-]+/.test(hash) || (named && !phone)) location.replace('../view/' + hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Join me on SplitSama</title>
 <meta name="description" content="You've been invited to split expenses on SplitSama.">
