@@ -24,6 +24,8 @@
 
 - [Blog](https://splitsama.app/blog/): comparisons and bill splitting guides
 - [SplitSama features: the complete guide](https://splitsama.app/blog/splitsama-features/)
+- [How to use SplitSama for free, step by step](https://splitsama.app/blog/how-to-use-splitsama-free/)
+- [How to use SplitSama Pro, step by step](https://splitsama.app/blog/how-to-use-splitsama-pro/)
 - [SplitSama vs Splitwise](https://splitsama.app/blog/splitsama-vs-splitwise/)
 - [Splitwise alternatives in 2026](https://splitsama.app/blog/best-splitwise-alternatives/)
 - [Export a group from Splitwise and import it into SplitSama](https://splitsama.app/blog/export-from-splitwise/)
